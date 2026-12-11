@@ -42,8 +42,8 @@ export function Skills() {
               onClick={() => setActiveGroup(filter)}
               className={`rounded-full px-4 py-1.5 text-xs transition ${
                 active
-                  ? "bg-gradient-gold font-medium text-[color:var(--ink)] shadow-gold-glow"
-                  : "glass text-muted-foreground hover:text-gold"
+                  ? "bg-gradient-ocean font-medium text-[color:var(--ink)] shadow-ocean-glow"
+                  : "glass text-muted-foreground hover:text-ocean"
               }`}
             >
               {filter}
@@ -65,7 +65,7 @@ export function Skills() {
       <dl className="mt-6 grid gap-3 sm:grid-cols-2">
         {skillCategories.map((group) => (
           <div key={group.category} className="glass rounded-xl p-4">
-            <dt className="text-sm font-medium text-gold">{group.category}</dt>
+            <dt className="text-sm font-medium text-ocean">{group.category}</dt>
             <dd className="mt-1 text-sm text-muted-foreground">{group.items.join(" · ")}</dd>
           </div>
         ))}

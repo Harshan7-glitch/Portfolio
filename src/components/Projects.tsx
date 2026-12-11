@@ -25,15 +25,15 @@ export function Projects() {
             transition={{ duration: 0.55, delay: (idx % 2) * 0.08 }}
             className="glass group relative flex flex-col justify-between overflow-hidden rounded-3xl p-8"
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_50%_0%,oklch(0.82_0.14_85/0.12),transparent_60%)] opacity-0 transition group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_50%_0%,oklch(0.78_0.13_215/0.14),transparent_60%)] opacity-0 transition group-hover:opacity-100" />
 
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-[0.24em] text-gold">
+                <span className="text-[11px] uppercase tracking-[0.24em] text-ocean">
                   {project.category}
                 </span>
               </div>
-              <h3 className="text-3xl text-gradient-gold">{project.title}</h3>
+              <h3 className="text-3xl text-gradient-ocean">{project.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
@@ -42,7 +42,7 @@ export function Projects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-[color:var(--gold)]/20 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-wider text-foreground/80"
+                    className="rounded-full border border-[color:var(--ocean)]/20 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-wider text-foreground/80"
                   >
                     {tag}
                   </span>
@@ -56,7 +56,7 @@ export function Projects() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm text-ocean hover:underline"
                 >
                   Live demo <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -66,7 +66,7 @@ export function Projects() {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm text-ocean hover:underline"
                 >
                   <Github className="h-3.5 w-3.5" />
                   View repository
@@ -77,7 +77,7 @@ export function Projects() {
                   href={project.certificateUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm text-ocean hover:underline"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   View certificate

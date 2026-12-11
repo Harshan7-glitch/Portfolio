@@ -4,10 +4,11 @@ export const profile = {
   statusBadge: "Open to AI/ML & Software Internships",
   heroPhrases: [
     "an AI/ML engineering student",
-    "an anomaly detection intern",
-    "a full-stack & Python builder",
+    "a software developer",
+    "an enthusiastic athlete",
     "a certified event coordinator",
   ],
+  portraitImage: "/images/harshan-portrait.webp",
   tagline: "Applied AI, anomaly detection, heuristic search, and full-stack software.",
   aboutIntro:
     "I’m a Computer Science and Engineering (AI & ML) undergraduate at Vel Tech High Tech Engineering College in Chennai, focused on applied machine learning, intelligent web applications, and leading collaborative student initiatives.",
@@ -291,9 +292,9 @@ export type CertificateFilter =
 export const certificateFilters: CertificateFilter[] = [
   "All",
   "Internship & AI",
-  "MathWorks",
   "Hackathons & Events",
   "Leadership & Courses",
+  "MathWorks",
 ];
 
 export interface CertificateItem {

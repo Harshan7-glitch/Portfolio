@@ -35,64 +35,64 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-ocean: var(--ocean);
+  --color-ocean-soft: var(--ocean-soft);
 }
 
 :root {
   --radius: 0.875rem;
 
-  /* Obsidian & Gold Editorial Palette */
-  --background: oklch(14% 0.005 60);
-  --foreground: oklch(96% 0.01 80);
-  --ink: oklch(8% 0.003 60);
+  /* Light Ocean Blue & Black Editorial Palette */
+  --background: oklch(9% 0.012 230);
+  --foreground: oklch(97% 0.008 215);
+  --ink: oklch(6% 0.01 230);
 
-  --card: oklch(18% 0.006 70 / 0.6);
-  --card-foreground: oklch(96% 0.01 80);
-  --popover: oklch(16% 0.005 70);
-  --popover-foreground: oklch(96% 0.01 80);
+  --card: oklch(13% 0.015 225 / 0.65);
+  --card-foreground: oklch(97% 0.008 215);
+  --popover: oklch(12% 0.014 225);
+  --popover-foreground: oklch(97% 0.008 215);
 
-  --primary: oklch(82% 0.14 85);
-  --primary-foreground: oklch(14% 0.005 60);
+  --primary: oklch(78% 0.13 215);
+  --primary-foreground: oklch(9% 0.012 230);
 
-  --secondary: oklch(24% 0.008 70);
-  --secondary-foreground: oklch(96% 0.01 80);
+  --secondary: oklch(18% 0.02 225);
+  --secondary-foreground: oklch(97% 0.008 215);
 
-  --muted: oklch(22% 0.006 70);
-  --muted-foreground: oklch(68% 0.02 80);
+  --muted: oklch(17% 0.018 225);
+  --muted-foreground: oklch(70% 0.025 220);
 
-  --accent: oklch(90% 0.12 88);
-  --accent-foreground: oklch(14% 0.005 60);
+  --accent: oklch(88% 0.09 210);
+  --accent-foreground: oklch(9% 0.012 230);
 
   --destructive: oklch(60% 0.22 25);
   --destructive-foreground: oklch(98% 0 0);
 
-  --border: oklch(32% 0.02 80 / 0.35);
-  --input: oklch(30% 0.015 80 / 0.5);
-  --ring: oklch(82% 0.14 85 / 0.6);
+  --border: oklch(34% 0.04 220 / 0.35);
+  --input: oklch(28% 0.03 220 / 0.5);
+  --ring: oklch(78% 0.13 215 / 0.6);
 
-  --gold: oklch(82% 0.14 85);
-  --gold-soft: oklch(90% 0.12 88);
+  --ocean: oklch(78% 0.13 215);
+  --ocean-soft: oklch(88% 0.09 210);
 
   --gradient-aurora:
-    radial-gradient(60% 80% at 20% 20%, oklch(82% 0.14 85 / 0.18), transparent 60%),
-    radial-gradient(50% 70% at 80% 30%, oklch(90% 0.12 88 / 0.14), transparent 60%),
-    radial-gradient(70% 90% at 50% 100%, oklch(82% 0.14 85 / 0.12), transparent 70%);
-  --gradient-gold: linear-gradient(
+    radial-gradient(60% 80% at 20% 20%, oklch(78% 0.13 215 / 0.2), transparent 60%),
+    radial-gradient(50% 70% at 80% 30%, oklch(88% 0.09 210 / 0.15), transparent 60%),
+    radial-gradient(70% 90% at 50% 100%, oklch(68% 0.14 225 / 0.14), transparent 70%);
+  --gradient-ocean: linear-gradient(
     135deg,
-    oklch(90% 0.12 88),
-    oklch(82% 0.14 85) 45%,
-    oklch(55% 0.09 70)
+    oklch(88% 0.09 210),
+    oklch(76% 0.14 218) 48%,
+    oklch(54% 0.12 228)
   );
-  --gradient-text: linear-gradient(180deg, oklch(98% 0.02 90) 0%, oklch(82% 0.14 85) 100%);
+  --gradient-text: linear-gradient(180deg, oklch(98% 0.01 215) 0%, oklch(78% 0.13 215) 100%);
 
-  --shadow-luxe: 0 30px 80px -20px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(82% 0.14 85 / 0.08);
-  --shadow-glow: 0 0 60px -10px oklch(82% 0.14 85 / 0.55);
+  --shadow-luxe: 0 30px 80px -20px oklch(0% 0 0 / 0.7), 0 0 0 1px oklch(78% 0.13 215 / 0.1);
+  --shadow-glow: 0 0 60px -10px oklch(78% 0.13 215 / 0.55);
 }
 
 .dark {
-  --background: oklch(14% 0.005 60);
-  --foreground: oklch(96% 0.01 80);
+  --background: oklch(9% 0.012 230);
+  --foreground: oklch(97% 0.008 215);
 }
 
 @layer base {
@@ -111,9 +111,9 @@
 
   body {
     background-image:
-      radial-gradient(1200px 800px at 10% -10%, oklch(82% 0.14 85 / 0.08), transparent 60%),
-      radial-gradient(1000px 700px at 100% 10%, oklch(90% 0.12 88 / 0.06), transparent 60%),
-      radial-gradient(900px 900px at 50% 120%, oklch(82% 0.14 85 / 0.07), transparent 70%);
+      radial-gradient(1200px 800px at 10% -10%, oklch(78% 0.13 215 / 0.1), transparent 60%),
+      radial-gradient(1000px 700px at 100% 10%, oklch(88% 0.09 210 / 0.07), transparent 60%),
+      radial-gradient(900px 900px at 50% 120%, oklch(68% 0.14 225 / 0.08), transparent 70%);
     background-attachment: fixed;
   }
 
@@ -126,8 +126,8 @@
   }
 
   ::selection {
-    background: oklch(82% 0.14 85 / 0.4);
-    color: oklch(98% 0.02 90);
+    background: oklch(78% 0.13 215 / 0.35);
+    color: oklch(98% 0.01 215);
   }
 
   ::-webkit-scrollbar {
@@ -137,31 +137,31 @@
     background: var(--background);
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(oklch(82% 0.14 85 / 0.5), oklch(55% 0.09 70 / 0.7));
+    background: linear-gradient(oklch(78% 0.13 215 / 0.55), oklch(54% 0.12 228 / 0.75));
     border-radius: 8px;
   }
 }
 
-@utility text-gold {
-  color: var(--gold);
+@utility text-ocean {
+  color: var(--ocean);
 }
 
-@utility text-gradient-gold {
+@utility text-gradient-ocean {
   background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-@utility bg-gradient-gold {
-  background: var(--gradient-gold);
+@utility bg-gradient-ocean {
+  background: var(--gradient-ocean);
 }
 
 @utility bg-aurora {
   background: var(--gradient-aurora);
 }
 
-@utility shadow-gold-glow {
+@utility shadow-ocean-glow {
   box-shadow: var(--shadow-glow);
 }
 
@@ -169,24 +169,24 @@
   background: linear-gradient(oklch(100% 0 0 / 0.04), oklch(100% 0 0 / 0.01));
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid oklch(82% 0.14 85 / 0.14);
+  border: 1px solid oklch(78% 0.13 215 / 0.16);
   box-shadow:
     inset 0 1px oklch(100% 0 0 / 0.06),
-    0 20px 60px -30px oklch(0% 0 0 / 0.6);
+    0 20px 60px -30px oklch(0% 0 0 / 0.7);
 }
 
 @utility glass-strong {
   background: linear-gradient(oklch(100% 0 0 / 0.06), oklch(100% 0 0 / 0.02));
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid oklch(82% 0.14 85 / 0.22);
+  border: 1px solid oklch(78% 0.13 215 / 0.25);
   box-shadow:
     inset 0 1px oklch(100% 0 0 / 0.08),
-    0 30px 80px -20px oklch(0% 0 0 / 0.7);
+    0 30px 80px -20px oklch(0% 0 0 / 0.75);
 }
 
-@utility shimmer-gold {
-  background: linear-gradient(90deg, transparent, oklch(90% 0.12 88 / 0.35), transparent) 0 0 / 200%
+@utility shimmer-ocean {
+  background: linear-gradient(90deg, transparent, oklch(88% 0.09 210 / 0.4), transparent) 0 0 / 200%
     100%;
   animation: 3s linear infinite shimmer;
 }
@@ -232,7 +232,7 @@
 .certificate-gallery-track {
   display: flex;
   width: max-content;
-  animation: certificate-gallery-scroll var(--certificate-gallery-duration, 140s) linear infinite;
+  animation: certificate-gallery-scroll var(--certificate-gallery-duration, 120s) linear infinite;
 }
 
 .certificate-gallery[data-paused="true"] .certificate-gallery-track {

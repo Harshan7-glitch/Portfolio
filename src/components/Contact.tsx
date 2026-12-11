@@ -41,7 +41,7 @@ export function Contact() {
                   name="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-2 w-full rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+                  className="mt-2 w-full rounded-lg border border-[color:var(--ocean)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--ocean)]/60"
                 />
               </label>
               <label className="block">
@@ -55,7 +55,7 @@ export function Contact() {
                   name="email"
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
-                  className="mt-2 w-full rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+                  className="mt-2 w-full rounded-lg border border-[color:var(--ocean)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--ocean)]/60"
                 />
               </label>
             </div>
@@ -70,13 +70,13 @@ export function Contact() {
                 rows={5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="mt-2 w-full resize-none rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+                className="mt-2 w-full resize-none rounded-lg border border-[color:var(--ocean)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--ocean)]/60"
               />
             </label>
 
             <button
               type="submit"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.03]"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-ocean px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-ocean-glow transition hover:scale-[1.03]"
             >
               Open email draft
               <Send className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -85,10 +85,10 @@ export function Contact() {
           </form>
 
           <div className="glass rounded-3xl p-8">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-gold">Direct</div>
+            <div className="text-[11px] uppercase tracking-[0.22em] text-ocean">Direct</div>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-2 block break-words font-display text-3xl text-gradient-gold hover:opacity-90"
+              className="mt-2 block break-words font-display text-3xl text-gradient-ocean hover:opacity-90"
             >
               {profile.email}
             </a>
@@ -102,9 +102,9 @@ export function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
                   <Github className="h-4 w-4" />
                 </span>
                 GitHub
@@ -114,9 +114,9 @@ export function Contact() {
                 href={profile.profentialUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
                   <Award className="h-4 w-4" />
                 </span>
                 Profential Wallet
@@ -126,9 +126,9 @@ export function Contact() {
                 href="https://mindsignal-ai.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
                   <ExternalLink className="h-4 w-4" />
                 </span>
                 MindSignal AI
@@ -136,9 +136,9 @@ export function Contact() {
 
               <a
                 href={`mailto:${profile.email}`}
-                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
                   <Mail className="h-4 w-4" />
                 </span>
                 Email
@@ -148,13 +148,13 @@ export function Contact() {
         </div>
       </section>
 
-      <footer className="relative overflow-hidden border-t border-[color:var(--gold)]/15 py-16">
+      <footer className="relative overflow-hidden border-t border-[color:var(--ocean)]/15 py-16">
         <div className="pointer-events-none absolute inset-0 bg-aurora opacity-40" />
         <div className="relative mx-auto max-w-7xl px-6 text-center">
-          <div className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-gradient-gold font-display text-xl text-[color:var(--ink)] shadow-gold-glow">
+          <div className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-gradient-ocean font-display text-xl text-[color:var(--ink)] shadow-ocean-glow">
             {profile.initial}
           </div>
-          <p className="mx-auto max-w-xl font-display text-2xl text-gradient-gold md:text-3xl">
+          <p className="mx-auto max-w-xl font-display text-2xl text-gradient-ocean md:text-3xl">
             {profile.tagline}
           </p>
           <p className="mt-6 text-xs uppercase tracking-[0.24em] text-muted-foreground">

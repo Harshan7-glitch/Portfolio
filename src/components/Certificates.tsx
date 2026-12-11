@@ -33,14 +33,14 @@ export function Certificates() {
         style={{ "--certificate-gallery-duration": "120s" } as React.CSSProperties}
       >
         <div className="mb-3 flex items-center justify-between gap-3 px-4 sm:px-5">
-          <h3 className="text-xl text-gradient-gold">
+          <h3 className="text-xl text-gradient-ocean">
             Certificate gallery ({galleryItems.length} documents)
           </h3>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume certificate scrolling" : "Pause certificate scrolling"}
-            className="glass hidden size-10 place-items-center rounded-full text-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] motion-safe:inline-grid"
+            className="glass hidden size-10 place-items-center rounded-full text-ocean hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[color:var(--ocean)] motion-safe:inline-grid"
           >
             {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
           </button>
@@ -64,7 +64,7 @@ export function Certificates() {
                       target="_blank"
                       rel="noreferrer"
                       tabIndex={copyIdx === 1 ? -1 : undefined}
-                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-black/25 transition-colors hover:border-[color:var(--gold)]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--gold)]"
+                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-black/25 transition-colors hover:border-[color:var(--ocean)]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--ocean)]"
                     >
                       <div className="aspect-[4/3] bg-black/20 p-3">
                         <img
@@ -77,7 +77,7 @@ export function Certificates() {
                         />
                       </div>
                       <div className="flex-1 border-t border-white/10 px-3.5 py-3">
-                        <p className="text-sm font-medium leading-snug text-foreground group-hover:text-gold">
+                        <p className="text-sm font-medium leading-snug text-foreground group-hover:text-ocean">
                           {cert.title}
                         </p>
                         <p className="mt-1 text-xs leading-snug text-muted-foreground">
@@ -109,8 +109,8 @@ export function Certificates() {
               onClick={() => setActiveFilter(filter)}
               className={`rounded-full px-4 py-1.5 text-xs transition ${
                 active
-                  ? "bg-gradient-gold font-medium text-[color:var(--ink)] shadow-gold-glow"
-                  : "glass text-muted-foreground hover:text-gold"
+                  ? "bg-gradient-ocean font-medium text-[color:var(--ink)] shadow-ocean-glow"
+                  : "glass text-muted-foreground hover:text-ocean"
               }`}
             >
               {filter} ({count})
@@ -132,17 +132,17 @@ export function Certificates() {
               transition={{ duration: 0.4, delay: (idx % 6) * 0.04 }}
               className="glass-strong group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6"
             >
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[color:var(--gold)]/[0.06] to-transparent" />
-              <div className="pointer-events-none absolute -inset-px rounded-2xl border border-[color:var(--gold)]/20 opacity-0 transition group-hover:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[color:var(--ocean)]/[0.06] to-transparent" />
+              <div className="pointer-events-none absolute -inset-px rounded-2xl border border-[color:var(--ocean)]/20 opacity-0 transition group-hover:opacity-100" />
 
               <div>
                 <div className="flex items-center justify-between gap-2">
                   {isExternal ? (
-                    <Award className="h-5 w-5 text-gold" />
+                    <Award className="h-5 w-5 text-ocean" />
                   ) : (
-                    <Medal className="h-5 w-5 text-gold" />
+                    <Medal className="h-5 w-5 text-ocean" />
                   )}
-                  <span className="rounded-full border border-[color:var(--gold)]/25 bg-white/[0.03] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-gold">
+                  <span className="rounded-full border border-[color:var(--ocean)]/25 bg-white/[0.03] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-ocean">
                     {cert.badge}
                   </span>
                 </div>
@@ -156,14 +156,14 @@ export function Certificates() {
               </div>
 
               <div className="relative mt-5 flex items-center justify-between border-t border-white/10 pt-3">
-                <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-gold">
+                <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-ocean">
                   {cert.category}
                 </span>
                 <a
                   href={cert.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition hover:text-gold"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition hover:text-ocean"
                 >
                   {isExternal ? (
                     <>

@@ -5,10 +5,10 @@ import type { Group } from "three";
 import { galaxySkills, type GalaxyNode } from "@/data/portfolio";
 
 const GROUP_COLORS: Record<GalaxyNode["group"], string> = {
-  "AI & ML": "#f5c451",
-  Development: "#fde68a",
-  Simulation: "#d99b26",
-  Leadership: "#fff3c4",
+  "AI & ML": "#38bdf8",
+  Development: "#bae6fd",
+  Simulation: "#0ea5e9",
+  Leadership: "#e0f2fe",
 };
 
 function GalaxyCore({ activeGroup }: { activeGroup: GalaxyNode["group"] | "All" }) {
@@ -44,8 +44,8 @@ function GalaxyCore({ activeGroup }: { activeGroup: GalaxyNode["group"] | "All" 
       <mesh>
         <icosahedronGeometry args={[0.75, 1]} />
         <meshStandardMaterial
-          color="#d9a441"
-          emissive="#8c5f14"
+          color="#7dd3fc"
+          emissive="#0369a1"
           emissiveIntensity={0.65}
           wireframe
         />
@@ -80,8 +80,8 @@ function GalaxyCore({ activeGroup }: { activeGroup: GalaxyNode["group"] | "All" 
                     dimmed
                       ? "border-white/5 bg-black/40 text-white/30"
                       : isHovered
-                        ? "border-[color:var(--gold)] bg-black/85 text-gold shadow-gold-glow"
-                        : "border-[color:var(--gold)]/25 bg-black/65 text-foreground/90"
+                        ? "border-[color:var(--ocean)] bg-black/85 text-ocean shadow-ocean-glow"
+                        : "border-[color:var(--ocean)]/25 bg-black/65 text-foreground/90"
                   }`}
                 >
                   {node.label}
@@ -101,8 +101,8 @@ export function SkillsGalaxy({ activeGroup }: { activeGroup: GalaxyNode["group"]
       <Canvas camera={{ position: [0, 0.5, 7.6], fov: 48 }} dpr={[1, 2]}>
         <Suspense fallback={null}>
           <ambientLight intensity={0.4} />
-          <pointLight position={[8, 8, 8]} intensity={1.4} color="#f5c451" />
-          <pointLight position={[-8, -6, -6]} intensity={0.7} color="#fde68a" />
+          <pointLight position={[8, 8, 8]} intensity={1.4} color="#38bdf8" />
+          <pointLight position={[-8, -6, -6]} intensity={0.7} color="#bae6fd" />
           <Stars
             radius={50}
             depth={30}

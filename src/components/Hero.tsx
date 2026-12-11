@@ -45,9 +45,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.28em] text-gold"
+          className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.28em] text-ocean"
         >
-          <span className="h-1.5 w-1.5 animate-twinkle rounded-full bg-[color:var(--gold)]" />
+          <span className="h-1.5 w-1.5 animate-twinkle rounded-full bg-[color:var(--ocean)]" />
           {profile.statusBadge}
         </motion.div>
 
@@ -55,16 +55,16 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1 }}
-          className="text-gradient-gold text-[clamp(3rem,9.5vw,7.5rem)] leading-[0.95]"
+          className="text-gradient-ocean text-[clamp(3rem,9.5vw,7.5rem)] leading-[0.95]"
         >
           {profile.name}
         </motion.h1>
 
         <div className="mt-6 flex min-h-[2.5rem] items-center justify-center text-lg text-foreground/85 md:text-2xl">
           <span className="mr-3 font-display italic text-muted-foreground">I’m</span>
-          <span className="font-medium text-gold">
+          <span className="font-medium text-ocean">
             {typed}
-            <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-[0.12em] animate-pulse bg-[color:var(--gold)]" />
+            <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-[0.12em] animate-pulse bg-[color:var(--ocean)]" />
           </span>
         </div>
 
@@ -85,7 +85,7 @@ export function Hero() {
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.04]"
+            className="group inline-flex items-center gap-2 rounded-full bg-gradient-ocean px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-ocean-glow transition hover:scale-[1.04]"
           >
             View projects
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -94,12 +94,12 @@ export function Hero() {
             href="#certificates"
             className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.06]"
           >
-            <Award className="h-4 w-4 text-gold" />
+            <Award className="h-4 w-4 text-ocean" />
             Certificates (24)
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--gold)]/30 px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.04]"
+            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--ocean)]/30 px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.04]"
           >
             <Mail className="h-4 w-4" />
             Contact me
@@ -115,7 +115,7 @@ export function Hero() {
       >
         <div className="flex flex-col items-center gap-2">
           <span>Scroll</span>
-          <span className="h-10 w-px bg-gradient-to-b from-[color:var(--gold)] to-transparent" />
+          <span className="h-10 w-px bg-gradient-to-b from-[color:var(--ocean)] to-transparent" />
         </div>
       </motion.div>
     </section>

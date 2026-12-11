@@ -32,7 +32,7 @@ export function Awards() {
                 href={award.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative block h-60 border-b border-white/10 bg-black/25 p-3 outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] sm:h-68"
+                className="group relative block h-60 border-b border-white/10 bg-black/25 p-3 outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-[color:var(--ocean)] sm:h-68"
               >
                 <img
                   src={award.previewImage}
@@ -41,19 +41,19 @@ export function Awards() {
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="absolute right-3 bottom-3 rounded-full bg-background/90 p-2 text-gold transition group-hover:bg-background">
+                <span className="absolute right-3 bottom-3 rounded-full bg-background/90 p-2 text-ocean transition group-hover:bg-background">
                   <ExternalLink className="size-4" />
                 </span>
               </a>
             )}
 
             <div className="flex items-start gap-4 p-5 sm:p-6">
-              <div className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-gold text-[color:var(--ink)]">
+              <div className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-ocean text-[color:var(--ink)]">
                 <Trophy className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-[10px] uppercase tracking-[0.17em] text-gold">
+                  <span className="text-[10px] uppercase tracking-[0.17em] text-ocean">
                     {award.badge}
                   </span>
                   <span className="text-xs text-muted-foreground">· {award.year}</span>
@@ -64,7 +64,7 @@ export function Awards() {
                   href={award.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-block text-sm text-gold hover:underline"
+                  className="mt-3 inline-block text-sm text-ocean hover:underline"
                 >
                   {award.cta}
                 </a>

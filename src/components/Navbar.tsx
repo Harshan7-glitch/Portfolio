@@ -37,9 +37,9 @@ export function Navbar() {
         >
           <a
             href="#top"
-            className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-gold"
+            className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-ocean"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-gold font-display text-sm text-[color:var(--ink)]">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-ocean font-display text-sm text-[color:var(--ink)]">
               {profile.initial}
             </span>
             <span className="hidden sm:inline">{profile.name}</span>
@@ -50,7 +50,7 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-gold"
+                  className="rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-ocean"
                 >
                   {link.label}
                 </a>
@@ -60,7 +60,7 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="rounded-full bg-gradient-gold px-4 py-2 text-xs font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.03]"
+            className="rounded-full bg-gradient-ocean px-4 py-2 text-xs font-medium text-[color:var(--ink)] shadow-ocean-glow transition hover:scale-[1.03]"
           >
             Let&apos;s talk
           </a>
