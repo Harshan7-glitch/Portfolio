@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Award, ExternalLink, Github, Mail, MapPin, Send } from "lucide-react";
+import { Award, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { SectionHeader } from "./SectionHeader";
 
@@ -92,9 +92,18 @@ export function Contact() {
             >
               {profile.email}
             </a>
-            <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5" />
-              {profile.location}
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+              <a
+                href={`tel:+91${profile.phone}`}
+                className="inline-flex items-center gap-1.5 transition hover:text-ocean"
+              >
+                <Phone className="h-3.5 w-3.5 text-ocean" />
+                {profile.phone}
+              </a>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5" />
+                {profile.location}
+              </span>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -111,6 +120,18 @@ export function Contact() {
               </a>
 
               <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
+                  <Linkedin className="h-4 w-4" />
+                </span>
+                LinkedIn
+              </a>
+
+              <a
                 href={profile.profentialUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -120,18 +141,6 @@ export function Contact() {
                   <Award className="h-4 w-4" />
                 </span>
                 Profential Wallet
-              </a>
-
-              <a
-                href="https://mindsignal-ai.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-[color:var(--ocean)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--ocean)]/50 hover:bg-white/[0.05]"
-              >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-ocean transition group-hover:bg-gradient-ocean group-hover:text-[color:var(--ink)]">
-                  <ExternalLink className="h-4 w-4" />
-                </span>
-                MindSignal AI
               </a>
 
               <a

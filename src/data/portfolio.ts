@@ -9,12 +9,18 @@ export const profile = {
     "a certified event coordinator",
   ],
   portraitImage: "/images/harshan-portrait.webp",
+  portraitSlides: [
+    { src: "/images/harshan-portrait.webp", alt: "Harshan Gokul D" },
+    { src: "/images/harshan-pool.webp", alt: "Harshan Gokul D at the snooker table" },
+  ],
   tagline: "Applied AI, anomaly detection, heuristic search, and full-stack software.",
   aboutIntro:
     "I’m a Computer Science and Engineering (AI & ML) undergraduate at Vel Tech High Tech Engineering College in Chennai, focused on applied machine learning, intelligent web applications, and leading collaborative student initiatives.",
-  email: "vh15128@velhightech.com",
+  email: "harshandinesh269@gmail.com",
+  phone: "9150463598",
   location: "Chennai, India",
   github: "https://github.com/Harshan7-glitch",
+  linkedin: "https://www.linkedin.com/in/harshan-gokul-d-063882455",
   profentialUrl:
     "https://mywallet.profential.com/credentials/public-view/Certificate/assertion/e0316ec9-3ce2-4a37-0df4-08df2463062c",
   institution: "Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College",
