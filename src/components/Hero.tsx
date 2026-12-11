@@ -1,71 +1,123 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Mail } from "lucide-react";
+import { profile } from "@/data/portfolio";
 
 export function Hero() {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [typed, setTyped] = useState(profile.heroPhrases[0]);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = profile.heroPhrases[phraseIdx];
+    const timeout = setTimeout(
+      () => {
+        if (!deleting) {
+          if (typed.length < current.length) {
+            setTyped(current.slice(0, typed.length + 1));
+          } else {
+            setTimeout(() => setDeleting(true), 1400);
+          }
+        } else {
+          if (typed.length > 0) {
+            setTyped(current.slice(0, typed.length - 1));
+          } else {
+            setDeleting(false);
+            setPhraseIdx((i) => (i + 1) % profile.heroPhrases.length);
+          }
+        }
+      },
+      deleting ? 32 : 62,
+    );
+    return () => clearTimeout(timeout);
+  }, [typed, deleting, phraseIdx]);
+
   return (
-    <section id="top" className="relative flex min-h-screen items-center justify-center px-6 pt-24">
-      <div className="mx-auto max-w-5xl text-center">
+    <section id="top" className="relative min-h-screen w-full overflow-hidden">
+      <div className="absolute inset-0 opacity-90">
+        <div className="h-full w-full bg-aurora" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_55%,oklch(0.09_0.005_60/0.85),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--background)_92%)]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 pt-28 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground backdrop-blur"
+          transition={{ duration: 0.6 }}
+          className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.28em] text-gold"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[color:var(--glow-cyan)]" />
-          Portfolio · 2026
+          <span className="h-1.5 w-1.5 animate-twinkle rounded-full bg-[color:var(--gold)]" />
+          {profile.statusBadge}
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.9 }}
-          className="mt-8 font-display text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl"
+          transition={{ duration: 0.75, delay: 0.1 }}
+          className="text-gradient-gold text-[clamp(3rem,9.5vw,7.5rem)] leading-[0.95]"
         >
-          <span className="block text-gradient">Harshan</span>
-          <span className="mt-2 block text-aurora">Crafting worlds in code.</span>
+          {profile.name}
         </motion.h1>
 
+        <div className="mt-6 flex min-h-[2.5rem] items-center justify-center text-lg text-foreground/85 md:text-2xl">
+          <span className="mr-3 font-display italic text-muted-foreground">I’m</span>
+          <span className="font-medium text-gold">
+            {typed}
+            <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-[0.12em] animate-pulse bg-[color:var(--gold)]" />
+          </span>
+        </div>
+
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.8 }}
-          className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="mt-8 max-w-xl text-sm text-muted-foreground md:text-base"
         >
-          Developer & designer building immersive interfaces where real-time 3D,
-          motion, and typography collide. This site is one of them.
+          {profile.tagline}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <a
-            href="#work"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[var(--gradient-aurora)] px-7 py-3 text-sm font-medium text-background shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-[1.03]"
+            href="#projects"
+            className="group inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.04]"
           >
-            Explore projects
-            <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            View projects
+            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </a>
+          <a
+            href="#certificates"
+            className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.06]"
+          >
+            <Award className="h-4 w-4 text-gold" />
+            Certificates (24)
           </a>
           <a
             href="#contact"
-            className="rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-medium text-foreground backdrop-blur transition hover:border-white/30 hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--gold)]/30 px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.04]"
           >
-            Download résumé
+            <Mail className="h-4 w-4" />
+            Contact me
           </a>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-muted-foreground"
-        >
-          <span>Scroll</span>
-          <span className="h-10 w-px animate-pulse-glow bg-gradient-to-b from-[color:var(--glow-cyan)] to-transparent" />
-        </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1, duration: 0.8 }}
+        className="pointer-events-none absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] text-muted-foreground"
+      >
+        <div className="flex flex-col items-center gap-2">
+          <span>Scroll</span>
+          <span className="h-10 w-px bg-gradient-to-b from-[color:var(--gold)] to-transparent" />
+        </div>
+      </motion.div>
     </section>
   );
 }

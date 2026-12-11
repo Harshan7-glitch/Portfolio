@@ -1,72 +1,167 @@
-import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Twitter } from "lucide-react";
-
-const socials = [
-  { icon: Mail, label: "hello@harshan.dev", href: "mailto:hello@harshan.dev" },
-  { icon: Github, label: "GitHub", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Twitter, label: "Twitter / X", href: "#" },
-];
+import { useState, type FormEvent } from "react";
+import { Award, ExternalLink, Github, Mail, MapPin, Send } from "lucide-react";
+import { profile } from "@/data/portfolio";
+import { SectionHeader } from "./SectionHeader";
 
 export function Contact() {
+  const [name, setName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${senderEmail}\n\n${message}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  }
+
   return (
-    <section id="contact" className="relative px-6 py-40">
-      <div className="mx-auto max-w-4xl text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-4 text-xs uppercase tracking-[0.3em] text-[color:var(--glow-cyan)]"
-        >
-          Contact
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl"
-        >
-          Let's build something <br />
-          <span className="text-aurora">that shouldn't exist yet.</span>
-        </motion.h2>
+    <>
+      <section id="contact" className="relative mx-auto w-full max-w-7xl px-6 py-28 md:py-36">
+        <SectionHeader
+          eyebrow="Contact"
+          title={
+            <>
+              Let’s <span className="italic">get in touch</span>
+            </>
+          }
+          subtitle="I’m open to AI/ML and software development internships, hackathons, and collaborative builds."
+        />
 
-        <motion.a
-          href="mailto:hello@harshan.dev"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-10 inline-flex items-center gap-3 rounded-full bg-[var(--gradient-aurora)] px-8 py-4 text-base font-medium text-background shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
-        >
-          <Mail className="h-4 w-4" />
-          hello@harshan.dev
-        </motion.a>
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <form onSubmit={handleSubmit} className="glass-strong space-y-4 rounded-3xl p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                  Name
+                </span>
+                <input
+                  required
+                  autoComplete="name"
+                  name="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="mt-2 w-full rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+                />
+              </label>
+              <label className="block">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                  Email
+                </span>
+                <input
+                  required
+                  type="email"
+                  autoComplete="email"
+                  name="email"
+                  value={senderEmail}
+                  onChange={(e) => setSenderEmail(e.target.value)}
+                  className="mt-2 w-full rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+                />
+              </label>
+            </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-14 flex flex-wrap items-center justify-center gap-3"
-        >
-          {socials.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-muted-foreground backdrop-blur transition hover:border-white/30 hover:text-foreground"
+            <label className="block">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                Message
+              </span>
+              <textarea
+                required
+                name="message"
+                rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="mt-2 w-full resize-none rounded-lg border border-[color:var(--gold)]/20 bg-white/[0.03] px-4 py-3 text-sm text-foreground outline-none focus:border-[color:var(--gold)]/60"
+              />
+            </label>
+
+            <button
+              type="submit"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.03]"
             >
-              <s.icon className="h-4 w-4 transition-colors group-hover:text-[color:var(--glow-cyan)]" />
-              {s.label}
-            </a>
-          ))}
-        </motion.div>
+              Open email draft
+              <Send className="h-4 w-4 transition group-hover:translate-x-1" />
+            </button>
+            <p className="text-sm text-muted-foreground">Opens a draft in your email app.</p>
+          </form>
 
-        <div className="mt-24 border-t border-white/10 pt-8 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Harshan. Built with three.js, love, and late nights.
+          <div className="glass rounded-3xl p-8">
+            <div className="text-[11px] uppercase tracking-[0.22em] text-gold">Direct</div>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-2 block break-words font-display text-3xl text-gradient-gold hover:opacity-90"
+            >
+              {profile.email}
+            </a>
+            <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5" />
+              {profile.location}
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                  <Github className="h-4 w-4" />
+                </span>
+                GitHub
+              </a>
+
+              <a
+                href={profile.profentialUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                  <Award className="h-4 w-4" />
+                </span>
+                Profential Wallet
+              </a>
+
+              <a
+                href="https://mindsignal-ai.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                  <ExternalLink className="h-4 w-4" />
+                </span>
+                MindSignal AI
+              </a>
+
+              <a
+                href={`mailto:${profile.email}`}
+                className="group flex items-center gap-3 rounded-xl border border-[color:var(--gold)]/15 bg-white/[0.02] px-4 py-3 text-sm text-foreground transition hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-gold transition group-hover:bg-gradient-gold group-hover:text-[color:var(--ink)]">
+                  <Mail className="h-4 w-4" />
+                </span>
+                Email
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <footer className="relative overflow-hidden border-t border-[color:var(--gold)]/15 py-16">
+        <div className="pointer-events-none absolute inset-0 bg-aurora opacity-40" />
+        <div className="relative mx-auto max-w-7xl px-6 text-center">
+          <div className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-gradient-gold font-display text-xl text-[color:var(--ink)] shadow-gold-glow">
+            {profile.initial}
+          </div>
+          <p className="mx-auto max-w-xl font-display text-2xl text-gradient-gold md:text-3xl">
+            {profile.tagline}
+          </p>
+          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }

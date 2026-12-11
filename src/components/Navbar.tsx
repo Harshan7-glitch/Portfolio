@@ -1,44 +1,71 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { profile } from "@/data/portfolio";
 
-const links = [
-  { href: "#work", label: "Work" },
+const navLinks = [
   { href: "#about", label: "About" },
+  { href: "#academics", label: "Academics" },
+  { href: "#leadership", label: "Leadership" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#certificates", label: "Certificates" },
+  { href: "#awards", label: "Awards" },
+  { href: "#timeline", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <motion.header
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(92%,880px)]"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled ? "py-3" : "py-6"
+      }`}
     >
-      <nav className="glass flex items-center justify-between rounded-full px-5 py-3">
-        <a href="#top" className="flex items-center gap-2 font-display font-semibold tracking-tight">
-          <span className="relative flex h-6 w-6 items-center justify-center">
-            <span className="absolute inset-0 rounded-full bg-[var(--gradient-aurora)] blur-sm opacity-80" />
-            <span className="relative h-2.5 w-2.5 rounded-full bg-foreground" />
-          </span>
-          <span className="text-gradient">Harshan</span>
-        </a>
-        <ul className="hidden gap-7 text-sm text-muted-foreground md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="transition-colors hover:text-foreground">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href="#contact"
-          className="rounded-full bg-foreground/10 px-4 py-1.5 text-xs font-medium text-foreground ring-1 ring-white/10 transition hover:bg-foreground/20"
+      <div className="mx-auto max-w-7xl px-6">
+        <nav
+          className={`flex items-center justify-between rounded-full px-5 py-3 transition-all duration-500 ${
+            scrolled ? "glass-strong" : "border border-transparent"
+          }`}
         >
-          Let's talk
-        </a>
-      </nav>
-    </motion.header>
+          <a
+            href="#top"
+            className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-gold"
+          >
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-gold font-display text-sm text-[color:var(--ink)]">
+              {profile.initial}
+            </span>
+            <span className="hidden sm:inline">{profile.name}</span>
+          </a>
+
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-white/5 hover:text-gold"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact"
+            className="rounded-full bg-gradient-gold px-4 py-2 text-xs font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.03]"
+          >
+            Let&apos;s talk
+          </a>
+        </nav>
+      </div>
+    </header>
   );
 }

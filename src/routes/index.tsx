@@ -1,31 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Projects } from "@/components/Projects";
+import { Academics } from "@/components/Academics";
+import { Leadership } from "@/components/Leadership";
 import { Skills } from "@/components/Skills";
+import { Projects } from "@/components/Projects";
+import { Certificates } from "@/components/Certificates";
+import { Awards } from "@/components/Awards";
+import { Timeline } from "@/components/Timeline";
 import { Contact } from "@/components/Contact";
-
-const CosmicScene = lazy(() =>
-  import("@/components/CosmicScene").then((m) => ({ default: m.CosmicScene })),
-);
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Harshan — Immersive 3D Portfolio" },
+      { title: "Harshan Gokul D | AI/ML and Software Development" },
       {
         name: "description",
         content:
-          "Harshan is a developer and designer building immersive, real-time 3D interfaces. Explore selected work, tools, and case studies.",
+          "Harshan Gokul D is a Computer Science & Engineering (AI & ML) student in Chennai. Explore his AI/ML internship, projects, leadership credentials, and certificates.",
       },
-      { property: "og:title", content: "Harshan — Immersive 3D Portfolio" },
+      { property: "og:title", content: "Harshan Gokul D | AI/ML and Software Development" },
       {
         property: "og:description",
         content:
-          "Immersive portfolio of Harshan — real-time 3D, motion, and product engineering.",
+          "Projects, education, leadership, internship experience, and 24 verified credentials in AI/ML and software development.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,26 +34,19 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   return (
-    <div className="relative min-h-screen text-foreground">
-      <div className="fixed inset-0 -z-10 cosmic-bg" aria-hidden />
-      {mounted && (
-        <Suspense fallback={null}>
-          <CosmicScene />
-        </Suspense>
-      )}
+    <main className="relative overflow-x-clip">
       <Navbar />
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-    </div>
+      <Hero />
+      <About />
+      <Academics />
+      <Leadership />
+      <Skills />
+      <Projects />
+      <Certificates />
+      <Awards />
+      <Timeline />
+      <Contact />
+    </main>
   );
 }
-
